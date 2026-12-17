@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="monitor-account" content="__ACCOUNT__">
+<meta name="color-scheme" content="light dark"><meta name="settings-token" content="__TOKEN__"><title>推文监控 · 设置</title>
+<style nonce="__TOKEN__">__STYLE__</style>
+</head>
+<body>
+<a class="skip-link" href="#workspace">跳到设置内容</a>
+<div class="app-shell">
+<aside class="sidebar" aria-label="设置分类">
+  <a class="brand" href="#models" aria-label="推文监控设置首页"><span class="brand-mark" aria-hidden="true">↗</span><span>推文监控<span class="brand-sub">X → 飞书</span></span></a>
+  <div class="nav-heading">设置</div>
+  <nav class="navigation" aria-label="设置导航">
+    <button class="nav-item active" data-page="models" type="button" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>模型与服务<span class="nav-arrow" aria-hidden="true">›</span></button>
+    <button class="nav-item" data-page="scan" type="button"><span class="nav-icon" aria-hidden="true">◷</span>扫描设置<span class="nav-arrow" aria-hidden="true">›</span></button>
+    <button class="nav-item" data-page="robots" type="button"><span class="nav-icon" aria-hidden="true">⇢</span>飞书机器人<span id="nav_robot_count" class="count">—</span></button>
+  </nav>
+  <div class="sidebar-bottom"><span class="local-dot" aria-hidden="true"></span><div>仅在本机运行<small>127.0.0.1 · 凭据留在本机</small></div></div>
+</aside>
+<main id="workspace" tabindex="-1" class="workspace">
+<header class="topbar"><span>设置</span><span id="breadcrumb_page" class="sr-only">模型与服务</span><span class="local-badge">仅限本机</span></header>
+<div class="page-content">
+<div id="runtime_notice" class="notice warning" hidden role="status"></div>
+
+<section class="settings-page" id="page-models" aria-labelledby="models_title">
+  <div class="page-heading"><div><h1 id="models_title">模型与服务</h1><p>一个模型，完成中文翻译与信号分析。</p></div><span id="model_saved_state" class="badge">读取中</span></div>
+  <div class="card">
+    <label class="sr-only" for="backend">模型来源</label><select id="backend" hidden><option value="api">自定义 API</option><option value="pi">本机 Pi</option><option value="codex">本机 Codex</option></select>
+    <div class="engine-options" role="group" aria-label="模型来源">
+      <button type="button" data-engine="api" class="engine-option selected" aria-pressed="true"><span><strong>自定义 API</strong><small>兼容 OpenAI 接口</small></span><span class="engine-check" aria-hidden="true">✓</span></button>
+      <button type="button" data-engine="pi" class="engine-option" aria-pressed="false"><span><strong>本机 Pi</strong><small>使用 Pi 用户配置</small></span><span class="engine-check" aria-hidden="true">✓</span></button>
+      <button type="button" data-engine="codex" class="engine-option" aria-pressed="false"><span><strong>本机 Codex</strong><small>使用用户订阅登录</small></span><span class="engine-check" aria-hidden="true">✓</span></button>
+    </div>
+    <div id="api_fields" class="form-body">
+      <div class="field"><label for="provider">连接名称</label><input id="provider" autocomplete="off" placeholder="例如：我的模型服务" maxlength="60"></div>
+      <div class="field"><label for="base_url">API 地址</label><input id="base_url" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1"><small>基础地址，不包含 /models 或 /chat/completions。</small></div>
+      <div class="field"><label for="api_key">API Key <span class="label-annotation">安全保存</span></label><input id="api_key" type="password" autocomplete="new-password" placeholder="留空使用此地址已保存的密钥"><small id="key_hint">密钥保存在本机钥匙串，不会显示已保存的值。</small></div>
+      <div class="field"><div class="field-heading"><label for="models">模型</label><button id="models_button" class="text-button" type="button">刷新型号</button></div><select id="models"><option value="">先读取列表，或手动填写型号</option></select></div>
+      <details class="help-details" id="manual_model_details"><summary>手动填写模型 ID</summary><div class="field"><label for="model">模型 ID</label><input id="model" autocomplete="off" spellcheck="false" placeholder="服务商提供的完整模型 ID"><small>用于未提供模型目录的接口。更换型号后请重新测试。</small></div></details>
+    </div>
+    <div id="native_fields" class="form-body" hidden>
+      <div id="local_catalog_details" class="native-model-picker">
+        <div class="field"><div class="field-heading"><label for="local_models_select">模型</label><button id="local_models_read" class="text-button" type="button">刷新型号</button></div><select id="local_models_select" aria-describedby="native_hint local_models_detail"><option value="">请选择型号</option></select></div>
+        <span id="native_selected_model" class="sr-only">尚未选择型号</span>
+        <p id="native_hint" class="native-hint">使用当前来源的本机登录与配置。</p>
+        <div id="local_models_detail" class="feedback native-model-detail" role="status" aria-live="polite">选择型号后，测试并保存。</div>
+        <details class="help-details native-model-search"><summary>搜索型号</summary><div class="field"><label for="local_models_search">名称或供应商</label><input id="local_models_search" type="search" placeholder="筛选当前来源的型号"></div></details>
+        <label for="local_models_source" hidden>来源筛选</label><select id="local_models_source" hidden><option value="">当前来源</option></select>
+        <button id="native_pick_open" type="button" hidden>选择本机型号</button><button id="local_model_native" type="button" hidden disabled>使用此本机模型</button><button id="local_model_import" type="button" hidden disabled>导入 API 配置</button>
+      </div>
+    </div>
+    <div class="toggle-row"><div><label for="enabled">启用中文翻译与分析</label><small>使用当前模型处理最新推文，已有缓存不会重新生成。</small></div><input id="enabled" class="switch" type="checkbox" aria-label="启用中文翻译与分析"></div>
+    <div class="card-footer"><div id="status" class="feedback" role="status" aria-live="polite">正在读取配置…</div><div class="actions"><button id="test_button" type="button" class="button">测试模型</button><button id="save_button" type="button" class="button primary">保存模型</button></div></div>
+    <p class="test-cost">通常两次小调用；分析临时失败最多额外重试一次。不发送飞书。</p>
+  </div>
+  <section class="card pipeline" aria-labelledby="pipeline_title">
+    <div class="card-header"><h2 id="pipeline_title">处理状态</h2><span class="badge">自动恢复</span></div>
+    <dl class="status-list"><div><dt>中文翻译</dt><dd><span id="pipeline_translation">正在读取</span></dd></div><div><dt>信号分析</dt><dd><span id="pipeline_analysis">正在读取</span></dd></div><div><dt>飞书投递</dt><dd><span id="pipeline_delivery">正在读取</span></dd></div></dl>
+    <div class="pipeline-note"><p id="pipeline_message" class="feedback" role="status" aria-live="polite">读取已保存的处理进度，不会触发模型调用或发送。</p><span id="pipeline_retry_at" class="feedback" hidden></span></div>
+    <details class="help-details pipeline-help"><summary>失败后如何恢复</summary><p>模型临时失败最多尝试 3 次（含首次），间隔 60 / 120 秒；达到上限后不再消耗模型用量。保存模型配置后可重新尝试失败项，成功缓存不重做。投递结果不明时不会盲目重发。</p></details>
+  </section>
+</section>
+
+<section class="settings-page" id="page-scan" hidden aria-labelledby="scan_title">
+  <div class="page-heading"><div><h1 id="scan_title">扫描设置</h1><p>后台读取 @__ACCOUNT__，只处理发布时间最新的一条。</p></div></div>
+  <article class="card tweet-preview" aria-labelledby="runtime_tweet_title">
+    <div class="card-header"><div><h2 id="runtime_tweet_title">最近扫描可见的最新推文</h2><p id="runtime_tweet_context">只展示已读取内容，不会额外请求 X 或调用模型。</p></div><span id="runtime_tweet_source" class="badge" hidden>最近扫描</span></div>
+    <div class="tweet-preview-content">
+      <p id="runtime_tweet_empty" class="description" role="status">正在读取扫描结果…</p>
+      <div id="runtime_tweet_body" hidden>
+        <div class="tweet-meta"><strong id="runtime_tweet_author"></strong><span id="runtime_tweet_published"></span></div>
+        <div id="runtime_tweet_text" class="tweet-copy" dir="auto"></div>
+        <details id="runtime_tweet_translation_details" class="help-details" hidden><summary>查看已缓存中文译文</summary><div id="runtime_tweet_translation" class="tweet-copy" dir="auto"></div></details>
+        <div class="tweet-preview-footer"><small id="runtime_tweet_observed"></small><a id="runtime_tweet_link" class="button" target="_blank" rel="noopener noreferrer" hidden>查看原文 ↗</a></div>
+      </div>
+    </div>
+  </article>
+  <div class="card"><div class="card-header"><div><h2>扫描频率</h2><p>按每轮开始时间计算，不会同时运行多轮。</p></div></div><div class="form-body">
+    <div class="field"><label for="scan_interval">扫描间隔 <span class="label-annotation">秒</span></label><input id="scan_interval" class="short-input" type="number" min="60" max="86400" step="1" value="120"><small>允许 60～86400 秒，默认 2 分钟。</small></div>
+    <div class="presets" aria-label="常用扫描间隔"><button type="button" data-interval="60">1 分钟</button><button type="button" data-interval="120">2 分钟</button><button type="button" data-interval="300">5 分钟</button><button type="button" data-interval="600">10 分钟</button></div>
+    <div class="info-row"><span aria-hidden="true">↻</span><p>保存后自动采用新间隔，无需重启。正在处理的一轮不会中断，错误退避不会缩短。</p></div>
+    </div><div class="card-footer"><div id="scan_status" class="feedback" role="status" aria-live="polite">正在读取扫描设置…</div><button id="scan_save" class="button primary" type="button">保存扫描间隔</button></div>
+  </div>
+  <div class="card"><div class="card-header"><div><h2>后台状态</h2><p>守护器持续运行，冷却结束后自动复查。</p></div><button id="runtime_refresh" class="text-button" type="button">刷新 ↻</button></div><dl class="status-list"><div><dt>扫描服务</dt><dd id="runtime_state">正在读取</dd></div><div><dt>上次读取成功</dt><dd id="runtime_last_success">—</dd></div><div><dt>读取范围</dt><dd id="runtime_coverage">—</dd></div><div><dt>页面可见最新推文</dt><dd id="runtime_latest_visible">—</dd></div><div><dt>本轮不同推文 / 新增</dt><dd id="runtime_unique_posts">—</dd></div><div><dt>本地累计记录</dt><dd id="runtime_tweet_count">—</dd></div></dl></div>
+  <details class="help-details standalone"><summary>运行与恢复说明</summary><p>Chromium 使用隐藏页面运行，不弹出窗口。需保持电脑开机并登录，休眠时无法扫描。临时失败会进入冷却，守护器随后自动复查；修改间隔不会跳过冷却。登录验证和访问限制不会被绕过，必要时需在原站完成验证。</p><p>页面读取与缓存投递独立。已成功发送的记录按 Webhook 去重，网络超时不会盲目重发。</p></details>
+</section>
+
+<section class="settings-page" id="page-robots" hidden aria-labelledby="robots_title">
+  <div class="page-heading"><div><h1 id="robots_title">飞书机器人</h1><p>向每个启用的机器人独立投递、去重。</p></div><button id="robot_new" type="button" class="button">＋ 新增</button></div>
+  <label class="sr-only" for="robot_select">已配置机器人</label><select id="robot_select" hidden><option value="">＋ 新增机器人</option></select>
+  <div class="robot-layout"><div class="robot-list-wrap"><div class="list-heading">已配置 <span id="robot_list_count">0</span></div><div id="robot_list" class="robot-list" role="group" aria-label="选择机器人"></div><div id="robot_empty" class="empty-note" hidden>还没有机器人。<br>新增一个，把推文送到群里。</div></div>
+  <div class="card robot-editor"><div class="card-header"><div><h2 id="robot_editor_title">机器人设置</h2><p id="robot_editor_subtitle">名称只用于区分通知目标。</p></div><span id="robot_editor_badge" class="badge">未保存</span></div><div class="form-body">
+    <div class="field"><label for="robot_name">名称</label><input id="robot_name" maxlength="60" autocomplete="off" placeholder="例如：工作群 / 个人通知"></div>
+    <div class="field"><label for="webhook">Webhook</label><input id="webhook" type="password" autocomplete="new-password" placeholder="填写新地址，或留空保留已保存地址"><small>仅支持飞书群自定义机器人。地址隐藏保存在本机钥匙串。</small></div>
+    <details id="signature_details" class="help-details"><summary>签名验证</summary><div class="toggle-row compact"><div><label for="signing_enabled">机器人已开启签名校验</label></div><input id="signing_enabled" class="switch" type="checkbox" aria-label="机器人已开启签名校验"></div><div class="field"><label for="signing_secret">签名密钥</label><input id="signing_secret" type="password" autocomplete="new-password" placeholder="留空保留此目标已保存的签名密钥"></div></details>
+    </div><div class="toggle-row"><div><label for="delivery_enabled">启用此机器人</label><small>仅发送最新一条，成功后不重复发送。</small></div><input id="delivery_enabled" class="switch" type="checkbox" aria-label="启用此机器人"></div>
+    <div class="card-footer"><div id="delivery_status" class="feedback" role="status" aria-live="polite">正在读取飞书设置…</div><button id="delivery_save" type="button" class="button primary">保存机器人</button></div>
+    <div class="secondary-actions"><button id="delivery_test_latest" type="button" class="text-button">发送最新一条测试 ↗</button><button id="robot_delete" type="button" class="text-button danger">移除机器人</button></div>
+    <div id="delivery_test_status" class="feedback test-feedback" role="status" aria-live="polite">测试卡片会标注「手动测试」，不改变正式发送记录。</div>
+  </div></div>
+  <details class="help-details standalone"><summary>发送、缓存与测试规则</summary><p>每个 Webhook 独立记录发送结果。新增目标也只处理最新一条，不逐条补发旧历史。翻译和分析共用缓存，一个目标失败不阻断其他机器人。</p><p>测试使用已保存且启用的所选机器人，发送本地记录中最新一条，不立即重新扫描 X。缺少翻译或分析时会调用当前模型，可能计费。发送超时或结果未知时，请先检查群消息，不会自动重发。</p></details>
+</section>
+<details class="saved-summary"><summary>已保存配置概览</summary><dl class="status-list"><div><dt>当前模型</dt><dd><span id="summary_model">读取中</span><small id="summary_backend">—</small></dd></div><div><dt>扫描间隔</dt><dd><span id="summary_interval">—</span><small id="summary_runtime">正在核对状态</small></dd></div><div><dt>飞书机器人</dt><dd id="summary_robots">—</dd></div></dl></details>
+<footer class="workspace-footer">配置留在这台电脑 · 密钥不回显</footer>
+</div>
+</main>
+</div>
+<script nonce="__TOKEN__">const settingsToken='__TOKEN__';
+__SCRIPT__</script>
+</body></html>

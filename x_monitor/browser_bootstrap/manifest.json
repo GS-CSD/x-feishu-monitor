@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "X Monitor Windowless Bootstrap",
+  "version": "1.0.0",
+  "description": "Initialise an inert local offscreen DOM for this monitor's dedicated Chromium session.",
+  "permissions": ["offscreen"],
+  "background": {"service_worker": "bootstrap.js"}
+}

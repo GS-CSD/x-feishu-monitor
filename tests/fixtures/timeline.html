@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Offline synthetic X DOM contract fixture</title></head><body>
+<main>
+<!-- Older pinned tweet deliberately appears before newer posts. -->
+<article data-testid="tweet" data-case="pinned">
+  <div data-testid="socialContext">Pinned</div>
+  <div data-testid="User-Name"><span>Example Author</span><a href="/example_account/status/100"><time datetime="2026-01-01T08:00:00.000Z">Jan 1</time></a></div>
+  <div data-testid="tweetText">Pinned original</div>
+</article>
+<!-- Quoted same-account status comes BEFORE outer header: never select by link order. -->
+<article data-testid="tweet" data-case="quote">
+  <div data-testid="quoteTweet" role="link">
+    <div data-testid="User-Name"><a href="/example_account/status/999"><time datetime="2025-12-01T08:00:00Z">Dec 1</time></a></div>
+    <div data-testid="tweetText">Inner quoted text must not be the outer text</div>
+  </div>
+  <div data-testid="User-Name"><a href="https://x.com/example_account/status/300"><time datetime="2026-01-03T08:00:00Z">Jan 3</time></a></div>
+  <div data-testid="tweetText">My quote commentary</div>
+  <a href="/example_account/status/300/analytics">Analytics</a>
+</article>
+<article data-testid="tweet" data-case="out-of-order">
+  <div data-testid="User-Name"><a href="/example_account/status/200"><time datetime="2026-01-02T08:00:00Z">Jan 2</time></a></div>
+  <div data-testid="tweetText">Something went wrong is normal tweet text, not a page error.</div>
+</article>
+<article data-testid="tweet" data-case="duplicate">
+  <div data-testid="User-Name"><a href="/example_account/status/300"><time datetime="2026-01-03T08:00:00Z">Jan 3</time></a></div>
+  <div data-testid="tweetText">Edited duplicate should never win</div>
+</article>
+<article data-testid="tweet" data-case="repost-other">
+  <div data-testid="socialContext">Example Author reposted</div>
+  <div data-testid="User-Name"><a href="/someone/status/400"><time datetime="2026-01-04T08:00:00Z">Jan 4</time></a></div>
+  <div data-testid="tweetText">Other author repost</div>
+</article>
+<article data-testid="tweet" data-case="repost-self">
+  <div data-testid="socialContext"><svg data-testid="retweet"></svg>Example Author reposted</div>
+  <div data-testid="User-Name"><a href="/example_account/status/500"><time datetime="2026-01-05T08:00:00Z">Jan 5</time></a></div>
+  <div data-testid="tweetText">Self repost also skipped</div>
+</article>
+<article data-testid="tweet" data-case="reply">
+  <div data-testid="User-Name"><a href="/example_account/status/600"><time datetime="2026-01-06T08:00:00Z">Jan 6</time></a></div>
+  <div data-testid="replyingTo">Replying to @someone</div>
+  <div data-testid="tweetText">Explicit reply</div>
+</article>
+<article data-testid="tweet" data-case="unknown">
+  <a href="/example_account/status/777">No main time/header</a>
+  <div data-testid="tweetText">Unrecognized structure</div>
+</article>
+</main></body></html>
